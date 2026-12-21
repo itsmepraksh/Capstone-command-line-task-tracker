@@ -34,14 +34,20 @@ while(True):
                 
             else:
                 task_no = task_no + 1
-
-                task_json = {
-                    f"task-{task_no}" : user_input_task
-                }
+#1) read the file
+                with open(f"{curr_dir}/{file_path}",mode="r",encoding="utf-8") as file:
+                                    # file.write(f"{user_input_task}")
+                            data_json = json.load(file)
+                task_no = 1
+                while(f"task-{task_no}" in data_json):
+                    task_no +=1     
                 
-                with open(f"{curr_dir}/{file_path}",mode="a",encoding="utf-8") as file:
+                data_json[f"task-{task_no}"] = user_input_task
+                
+# 3) again open a file and store the data
+                with open(f"{curr_dir}/{file_path}",mode="w",encoding="utf-8") as file:
                     # file.write(f"{user_input_task}")
-                    json.dump(task_json,file , indent=4)
+                    json.dump(data_json,file , indent=4)
 
     elif (user_input == 2):
         with open(f"{curr_dir}/{file_path}",mode="r",encoding="utf-8") as file:
@@ -56,36 +62,9 @@ while(True):
 
         with open(f"{curr_dir}/{file_path}",mode="w",encoding="utf-8") as file:
             pass
+            json.dump({},file,indent=4)
 
     elif (user_input == 4):
         print("Love to see you again in our program")
         print("closing the program in few seconds...")
         break
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#------------------------ learning material from comment ------------
-# Path(f"{curr_dir}/{file_path}").mkdir(parents=True,exist_ok=True)
-# print(file_path,"check current dir",curr_dir)
-
-# custom_path = file_path/"demo.json"
-
-# with open(custom_path,mode="w",encoding="utf-8") as file:
-#     print(file)
